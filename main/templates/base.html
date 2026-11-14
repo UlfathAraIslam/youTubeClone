@@ -8,7 +8,7 @@
 
     <title>{% block title %}MyTube{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
-
+    {% block extra_css %}{% endblock %}
 
 </head>
 
@@ -98,18 +98,6 @@
 
     <!-- Main section -->
     <div class="main">
-
-        <!-- Video category filters -->
-        <nav class="categories">
-            <button class="active" type="button">All</button>
-            <button type="button">Music</button>
-            <button type="button">Gaming</button>
-            <button type="button">Live</button>
-            <button type="button">Programming</button>
-            <button type="button">News</button>
-            <button type="button">Podcasts</button>
-            <button type="button">Recently uploaded</button>
-        </nav>
 
         <!-- Dynamic page content -->
         <main>

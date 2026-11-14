@@ -3,10 +3,20 @@
 {% load static %}
 
 {% block title %}Home - MyTube{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
 
 {% block content %}
 
 <div class="home-container">
+
+     <!-- Video category filters -->
+        <nav class="categories">
+            {% for tag in tag_names %}
+                <button class="category-btn" type="button">{{ tag }}</button>
+            {% endfor %}
+        </nav>
     <!-- Featured Videos -->
     <section class="video-section">
 

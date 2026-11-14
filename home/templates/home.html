@@ -1,74 +1,312 @@
+
 {% extends "base.html" %}
+{% load static %}
+
 {% block title %}Home - MyTube{% endblock %}
 
 {% block content %}
-<div class="video-grid">
 
-    <div class="video-card">
-        <img src="https://placehold.co/320x180/272727/ffffff?text=Video+1" alt="Video 1">
-        <h3>My First Video</h3>
-        <p>MyTube Channel</p>
-        <p>1.2K views · 2 days ago</p>
+<div class="home-container">
+    <!-- Featured Videos -->
+    <section class="video-section">
+
+        <div class="video-grid">
+
+            <!-- Video 1 -->
+            <div class="video-card">
+                <div class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f"
+                         alt="Music video">
+                    <span class="duration">9:52</span>
+                </div>
+
+                <div class="video-info">
+                    <div class="channel-icon">M</div>
+
+                    <div class="video-details">
+                        <h3>Beautiful Music Collection | MyTube</h3>
+                        <p>Music Channel ✓</p>
+                        <p>3M views · 2 months ago</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Video 2 -->
+            <div class="video-card">
+                <div class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81"
+                         alt="Singer performing">
+                    <span class="duration">12:30</span>
+                </div>
+
+                <div class="video-info">
+                    <div class="channel-icon">B</div>
+
+                    <div class="video-details">
+                        <h3>Best Bengali Songs Collection</h3>
+                        <p>Bengali Music ✓</p>
+                        <p>1.5M views · 1 month ago</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Video 3 -->
+            <div class="video-card">
+                <div class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+                         alt="Technology video">
+                    <span class="duration">15:20</span>
+                </div>
+
+                <div class="video-info">
+                    <div class="channel-icon">T</div>
+
+                    <div class="video-details">
+                        <h3>Learn Programming from Zero</h3>
+                        <p>Tech Academy ✓</p>
+                        <p>500K views · 3 weeks ago</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Recent Plays Section -->
+<section class="video-section">
+
+    <h2 class="section-title">Recent Plays</h2>
+
+    <div class="video-grid">
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <img src="https://placehold.co/640x360?text=Python+Tutorial" alt="Python tutorial">
+                <span class="duration">12:45</span>
+            </div>
+            <div class="video-info">
+                <img class="channel-icon" src="https://placehold.co/50" alt="Channel">
+                <div class="video-details">
+                    <h3>Python Programming for Beginners</h3>
+                    <p>Code Academy</p>
+                    <p>25K views · 2 days ago</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <img src="https://placehold.co/640x360?text=Django+Course" alt="Django course">
+                <span class="duration">18:30</span>
+            </div>
+            <div class="video-info">
+                <img class="channel-icon" src="https://placehold.co/50" alt="Channel">
+                <div class="video-details">
+                    <h3>Learn Django Step by Step</h3>
+                    <p>Programming Hub</p>
+                    <p>18K views · 1 day ago</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <img src="https://placehold.co/640x360?text=HTML+CSS" alt="HTML and CSS">
+                <span class="duration">10:15</span>
+            </div>
+            <div class="video-info">
+                <img class="channel-icon" src="https://placehold.co/50" alt="Channel">
+                <div class="video-details">
+                    <h3>HTML and CSS Complete Guide</h3>
+                    <p>Web Development</p>
+                    <p>40K views · 3 days ago</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Shorts Section -->
+<section class="shorts-section">
+
+    <div class="shorts-heading">
+        <span class="shorts-icon">▶</span>
+        <h2>Shorts</h2>
     </div>
 
-    <div class="video-card">
-        <img src="https://placehold.co/320x180/272727/ffffff?text=Video+2" alt="Video 2">
-        <h3>Learn Python Easily</h3>
-        <p>Programming Channel</p>
-        <p>800 views · 1 day ago</p>
-    </div>
+    <div class="shorts-grid">
 
-    <div class="video-card">
-        <img src="https://placehold.co/320x180/272727/ffffff?text=Video+3" alt="Video 3">
-        <h3>Django Tutorial</h3>
-        <p>Coding Channel</p>
-        <p>2K views · 3 days ago</p>
-    </div>
+        <div class="short-card">
+            <div class="short-thumbnail">
+                <img src="https://placehold.co/300x533?text=Short+1" alt="Short 1">
+            </div>
+            <h3>5 Python Tips You Should Know</h3>
+            <p>12K views</p>
+        </div>
 
-    <div class="video-card">
-        <img src="https://placehold.co/320x180/272727/ffffff?text=Video+4" alt="Video 4">
-        <h3>HTML and CSS Basics</h3>
-        <p>Web Development</p>
-        <p>500 views · 4 days ago</p>
-    </div>
+        <div class="short-card">
+            <div class="short-thumbnail">
+                <img src="https://placehold.co/300x533?text=Short+2" alt="Short 2">
+            </div>
+            <h3>Useful Django Tricks</h3>
+            <p>25K views</p>
+        </div>
 
-    <div class="video-card">
-        <img src="https://placehold.co/320x180/272727/ffffff?text=Video+5" alt="Video 5">
-        <h3>Build Your First Website</h3>
-        <p>Code Academy</p>
-        <p>3K views · 5 days ago</p>
-    </div>
+        <div class="short-card">
+            <div class="short-thumbnail">
+                <img src="https://placehold.co/300x533?text=Short+3" alt="Short 3">
+            </div>
+            <h3>CSS Grid in 30 Seconds</h3>
+            <p>8K views</p>
+        </div>
 
-    <div class="video-card">
-        <img src="https://placehold.co/320x180/272727/ffffff?text=Video+6" alt="Video 6">
-        <h3>Python Practice</h3>
-        <p>Developer Channel</p>
-        <p>900 views · 1 week ago</p>
+        <div class="short-card">
+            <div class="short-thumbnail">
+                <img src="https://placehold.co/300x533?text=Short+4" alt="Short 4">
+            </div>
+            <h3>JavaScript Coding Tips</h3>
+            <p>32K views</p>
+        </div>
+
+        <div class="short-card">
+            <div class="short-thumbnail">
+                <img src="https://placehold.co/300x533?text=Short+5" alt="Short 5">
+            </div>
+            <h3>Learn PostgreSQL Quickly</h3>
+            <p>15K views</p>
+        </div>
+
+        <div class="short-card">
+            <div class="short-thumbnail">
+                <img src="https://placehold.co/300x533?text=Short+6" alt="Short 6">
+            </div>
+            <h3>Web Development Roadmap</h3>
+            <p>45K views</p>
+        </div>
+
+        <div class="short-card">
+            <div class="short-thumbnail">
+                <img src="https://placehold.co/300x533?text=Short+7" alt="Short 7">
+            </div>
+            <h3>3 VS Code Shortcuts</h3>
+            <p>19K views</p>
+        </div>
+
+        <div class="short-card">
+            <div class="short-thumbnail">
+                <img src="https://placehold.co/300x533?text=Short+8" alt="Short 8">
+            </div>
+            <h3>Become a Better Programmer</h3>
+            <p>50K views</p>
+        </div>
+
     </div>
-    <div class="video-card">
-        <img src="https://placehold.co/320x180/272727/ffffff?text=Video+6" alt="Video 7">
-        <h3>Python Practice</h3>
-        <p>Developer Channel</p>
-        <p>900 views · 1 week ago</p>
+</section>
+
+<!-- Recommended Videos Section -->
+<section class="video-section">
+
+    <h2 class="section-title">Recommended Videos</h2>
+
+    <div class="video-grid">
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <img src="https://placehold.co/640x360?text=React+JS" alt="React JS">
+                <span class="duration">22:10</span>
+            </div>
+            <div class="video-info">
+                <img class="channel-icon" src="https://placehold.co/50" alt="Channel">
+                <div class="video-details">
+                    <h3>React JS Full Course for Beginners</h3>
+                    <p>Code Master</p>
+                    <p>100K views · 1 week ago</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <img src="https://placehold.co/640x360?text=Python+OOP" alt="Python OOP">
+                <span class="duration">15:40</span>
+            </div>
+            <div class="video-info">
+                <img class="channel-icon" src="https://placehold.co/50" alt="Channel">
+                <div class="video-details">
+                    <h3>Python OOP Explained with Examples</h3>
+                    <p>Learn Coding</p>
+                    <p>60K views · 4 days ago</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <img src="https://placehold.co/640x360?text=PostgreSQL" alt="PostgreSQL">
+                <span class="duration">19:25</span>
+            </div>
+            <div class="video-info">
+                <img class="channel-icon" src="https://placehold.co/50" alt="Channel">
+                <div class="video-details">
+                    <h3>PostgreSQL Database Tutorial</h3>
+                    <p>Tech Learning</p>
+                    <p>35K views · 5 days ago</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <img src="https://placehold.co/640x360?text=JavaScript" alt="JavaScript">
+                <span class="duration">30:20</span>
+            </div>
+            <div class="video-info">
+                <img class="channel-icon" src="https://placehold.co/50" alt="Channel">
+                <div class="video-details">
+                    <h3>JavaScript Complete Tutorial</h3>
+                    <p>Web School</p>
+                    <p>90K views · 2 weeks ago</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <img src="https://placehold.co/640x360?text=Git+GitHub" alt="Git and GitHub">
+                <span class="duration">14:50</span>
+            </div>
+            <div class="video-info">
+                <img class="channel-icon" src="https://placehold.co/50" alt="Channel">
+                <div class="video-details">
+                    <h3>Git and GitHub Complete Guide</h3>
+                    <p>Developer World</p>
+                    <p>70K views · 6 days ago</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <img src="https://placehold.co/640x360?text=Django+Project" alt="Django project">
+                <span class="duration">42:15</span>
+            </div>
+            <div class="video-info">
+                <img class="channel-icon" src="https://placehold.co/50" alt="Channel">
+                <div class="video-details">
+                    <h3>Build a YouTube Clone with Django</h3>
+                    <p>Dev Tutorials</p>
+                    <p>55K views · 3 days ago</p>
+                </div>
+            </div>
+        </div>
+
     </div>
-    <div class="video-card">
-        <img src="https://placehold.co/320x180/272727/ffffff?text=Video+6" alt="Video 8">
-        <h3>Python Practice</h3>
-        <p>Developer Channel</p>
-        <p>900 views · 1 week ago</p>
-    </div>
-    <div class="video-card">
-        <img src="https://placehold.co/320x180/272727/ffffff?text=Video+6" alt="Video 9">
-        <h3>Python Practice</h3>
-        <p>Developer Channel</p>
-        <p>900 views · 1 week ago</p>
-    </div>
-    <div class="video-card">
-        <img src="https://placehold.co/320x180/272727/ffffff?text=Video+6" alt="Video 10">
-        <h3>Python Practice</h3>
-        <p>Developer Channel</p>
-        <p>900 views · 1 week ago</p>
-    </div>
+</section>
 
 </div>
+
 {% endblock %}

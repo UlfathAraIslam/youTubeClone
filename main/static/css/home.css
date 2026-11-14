@@ -1,23 +1,24 @@
-    /* =========================
+
+/* =====================================================
    1. CSS VARIABLES
-========================= */
+   ===================================================== */
+
 :root {
     --bg-color: #0f0f0f;
     --header-color: #0f0f0f;
     --sidebar-color: #0f0f0f;
+    --card-color: #181818;
+    --hover-color: #272727;
     --text-color: #f1f1f1;
     --secondary-text: #aaaaaa;
     --border-color: #303030;
-    --hover-color: #272727;
-    --button-color: #272727;
-    --input-color: #121212;
-    --active-color: #3f3f3f;
-    --brand-color: #ff0000;
+    --accent-color: #ff0000;
 }
 
-/* =========================
-   2. RESET AND GLOBAL STYLE
-========================= */
+/* =====================================================
+   2. RESET AND GLOBAL STYLES
+   ===================================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -25,9 +26,21 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: var(--bg-color);
+    background-color: var(--bg-color);
     color: var(--text-color);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
 }
 
 /* =========================
@@ -206,33 +219,34 @@ body {
     color: var(--text-color);
 }
 
-/* =========================
+/* =====================================================
    7. MAIN CONTENT
-========================= */
+   ===================================================== */
+
 .main {
     margin-left: 220px;
     padding-top: 60px;
     min-height: 100vh;
-    background: var(--bg-color);
 }
 
-/* =========================
-   8. CATEGORY FILTERS
-========================= */
+/* =====================================================
+   8. CATEGORY NAVIGATION
+   ===================================================== */
+
 .categories {
+    height: 56px;
+    background-color: var(--bg-color);
     position: fixed;
     top: 60px;
     left: 220px;
     right: 0;
-    height: 56px;
+    z-index: 800;
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 0 24px;
-    background: var(--bg-color);
     overflow-x: auto;
     white-space: nowrap;
-    z-index: 900;
     scrollbar-width: none;
 }
 
@@ -241,125 +255,240 @@ body {
 }
 
 .categories button {
-    border: none;
-    border-radius: 8px;
+    background-color: #272727;
+    color: white;
     padding: 9px 14px;
-    background: var(--button-color);
-    color: var(--text-color);
+    border-radius: 8px;
     font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
+    flex-shrink: 0;
 }
 
-.categories button.active,
 .categories button:hover {
-    background: var(--text-color);
-    color: var(--bg-color);
+    background-color: #3f3f3f;
 }
 
-/* =========================
-   9. DYNAMIC DJANGO CONTENT
-========================= */
-main {
+.categories button.active {
+    background-color: white;
+    color: black;
+}
+
+/* =====================================================
+   9. HOME CONTAINER
+   ===================================================== */
+
+.home-container {
     padding: 24px;
-    margin-top: 56px;
-    min-height: calc(100vh - 116px);
-    background: var(--bg-color);
-    color: var(--text-color);
+    padding-top: 76px;
 }
 
-/* General content styling */
-main h1,
-main h2,
-main h3,
-main h4,
-main p,
-main label {
-    color: var(--text-color);
+/* =====================================================
+   10. VIDEO SECTION
+   ===================================================== */
+
+.video-section {
+    width: 100%;
+    margin-bottom: 40px;
 }
 
-main a {
-    color: #3ea6ff;
-}
-
-main input,
-main textarea,
-main select {
-    background: var(--input-color);
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
-}
-
-main input::placeholder,
-main textarea::placeholder {
-    color: var(--secondary-text);
-}
-
-main button {
-    cursor: pointer;
-}
-/* Home page */
 .video-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    padding: 24px;
+    gap: 32px 16px;
 }
+
+/* =====================================================
+   11. VIDEO CARD
+   ===================================================== */
 
 .video-card {
-    background-color: #181818;
-    color: white;
-    border-radius: 12px;
-    overflow: hidden;
+    width: 100%;
     min-width: 0;
+    cursor: pointer;
 }
 
-.video-card img {
-    display: block;
+.thumbnail {
     width: 100%;
     aspect-ratio: 16 / 9;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #272727;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: border-radius 0.2s ease;
+}
+
+.video-card:hover .thumbnail {
+    border-radius: 0;
+}
+
+/* Video duration */
+
+.duration {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 3px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* =====================================================
+   12. VIDEO INFORMATION
+   ===================================================== */
+
+.video-info {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.channel-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
     object-fit: cover;
 }
 
-.video-card h3 {
-    font-size: 16px;
-    margin: 12px;
+.video-details {
+    flex: 1;
+    min-width: 0;
 }
 
-.video-card p {
-    color: #aaa;
+.video-details h3 {
+    color: var(--text-color);
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.video-details p {
+    color: var(--secondary-text);
     font-size: 13px;
-    margin: 8px 12px;
+    line-height: 1.6;
 }
 
+/* =====================================================
+   13. SHORTS SECTION
+   ===================================================== */
 
-/* =========================
-   10. RESPONSIVE: TABLETS
-========================= */
-@media (max-width: 900px) {
+.shorts-section {
+    margin-top: 50px;
+    margin-bottom: 40px;
+}
+
+.shorts-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.shorts-icon {
+    color: var(--accent-color);
+    font-size: 25px;
+}
+
+.shorts-heading h2 {
+    font-size: 21px;
+    font-weight: 600;
+}
+
+/* =====================================================
+   14. SHORTS GRID
+   ===================================================== */
+
+.shorts-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* =====================================================
+   15. SHORTS CARD
+   ===================================================== */
+
+.short-card {
+    min-width: 0;
+    cursor: pointer;
+}
+
+.short-thumbnail {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #272727;
+}
+
+.short-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.short-card:hover .short-thumbnail img {
+    transform: scale(1.04);
+}
+
+/* =====================================================
+   16. SHORTS INFORMATION
+   ===================================================== */
+
+.short-card h3 {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-top: 10px;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.short-card p {
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+/* =====================================================
+   17. TABLET RESPONSIVE DESIGN
+   ===================================================== */
+
+@media screen and (max-width: 1000px) {
+
     .sidebar {
         width: 76px;
-        padding: 12px 4px;
+        padding: 8px;
     }
 
-    .sidebar a {
+    .sidebar-menu li {
         flex-direction: column;
         justify-content: center;
-        gap: 5px;
-        height: 68px;
-        padding: 4px 0;
+        gap: 6px;
+        padding: 12px 4px;
         font-size: 10px;
+        text-align: center;
     }
 
-    .sidebar-icon {
-        font-size: 22px;
-    }
-
-    .sidebar h4,
-    .sidebar hr,
-    .sidebar .extra {
-        display: none;
+    .sidebar-menu li i,
+    .sidebar-menu li span {
+        font-size: 18px;
     }
 
     .main {
@@ -370,68 +499,122 @@ main button {
         left: 76px;
     }
 
-    .search-box {
-        width: 40%;
+    .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .right-header {
-        gap: 10px;
-    }
-}
-
-/* =========================
-   11. RESPONSIVE: MOBILE
-========================= */
-@media (max-width: 600px) {
-    .header {
-        padding: 0 12px;
-        gap: 10px;
-    }
-
-    .left-header {
-        gap: 10px;
+    .shorts-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .logo {
-        font-size: 18px;
+        min-width: auto;
+    }
+}
+
+/* =====================================================
+   18. MOBILE RESPONSIVE DESIGN
+   ===================================================== */
+
+@media screen and (max-width: 600px) {
+
+    .header {
+        padding: 0 12px;
+    }
+
+    .logo {
+        gap: 10px;
+    }
+
+    .logo img {
+        width: 85px;
     }
 
     .search-box {
         width: auto;
         flex: 1;
+        margin: 0 10px;
     }
 
     .search-box input {
-        min-width: 0;
+        font-size: 13px;
         padding: 0 10px;
-        font-size: 14px;
     }
 
     .search-box button {
-        min-width: 40px;
+        width: 42px;
     }
 
-    .right-header .create-icon,
-    .right-header .notification-icon {
+    .right-header {
+        gap: 10px;
+    }
+
+    .right-header .header-icon {
+        font-size: 17px;
+    }
+
+    .profile {
+        width: 28px;
+        height: 28px;
+    }
+
+    .sidebar {
         display: none;
     }
 
+    .main {
+        margin-left: 0;
+    }
+
     .categories {
+        left: 0;
         padding: 0 12px;
+        gap: 8px;
     }
 
-    main {
-        padding: 16px 12px;
+    .home-container {
+        padding: 16px;
+        padding-top: 76px;
     }
-}
-@media (max-width: 900px) {
-    .video-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
 
-@media (max-width: 550px) {
     .video-grid {
         grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .shorts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .shorts-heading h2 {
+        font-size: 18px;
+    }
+}
+
+/* =====================================================
+   19. SMALL MOBILE SCREENS
+   ===================================================== */
+
+@media screen and (max-width: 380px) {
+
+    .search-box {
+        margin: 0 5px;
+    }
+
+    .search-box input {
+        font-size: 12px;
+    }
+
+    .right-header {
+        gap: 6px;
+    }
+
+    .right-header .header-icon {
+        font-size: 15px;
+    }
+
+    .video-details h3 {
+        font-size: 14px;
     }
 }

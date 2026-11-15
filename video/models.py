@@ -19,7 +19,7 @@ class VideoContent(models.Model):
     thumbnail = models.URLField()
     channel = models.ForeignKey(Channel,on_delete=models.CASCADE)
     views_count = models.IntegerField(default=0)
-    uploaded_at = models.DateTimeField(auto_now_add=True)
+    uploaded_time = models.CharField(max_length=255)
     
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

@@ -23,9 +23,10 @@
         <div class="video-grid">
 
             <!-- Video 1 -->
+        {% for video in videos %}
             <div class="video-card">
                 <div class="thumbnail">
-                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f"
+                    <img src="{{video.thumbnail}}"
                          alt="Music video">
                     <span class="duration">9:52</span>
                 </div>
@@ -34,52 +35,13 @@
                     <div class="channel-icon">M</div>
 
                     <div class="video-details">
-                        <h3>Beautiful Music Collection | MyTube</h3>
-                        <p>Music Channel ✓</p>
+                        <h3>{{video.title}}</h3>
+                        <p>{{video.channel}}</p>
                         <p>3M views · 2 months ago</p>
                     </div>
                 </div>
             </div>
-
-
-            <!-- Video 2 -->
-            <div class="video-card">
-                <div class="thumbnail">
-                    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81"
-                         alt="Singer performing">
-                    <span class="duration">12:30</span>
-                </div>
-
-                <div class="video-info">
-                    <div class="channel-icon">B</div>
-
-                    <div class="video-details">
-                        <h3>Best Bengali Songs Collection</h3>
-                        <p>Bengali Music ✓</p>
-                        <p>1.5M views · 1 month ago</p>
-                    </div>
-                </div>
-            </div>
-
-
-            <!-- Video 3 -->
-            <div class="video-card">
-                <div class="thumbnail">
-                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
-                         alt="Technology video">
-                    <span class="duration">15:20</span>
-                </div>
-
-                <div class="video-info">
-                    <div class="channel-icon">T</div>
-
-                    <div class="video-details">
-                        <h3>Learn Programming from Zero</h3>
-                        <p>Tech Academy ✓</p>
-                        <p>500K views · 3 weeks ago</p>
-                    </div>
-                </div>
-            </div>
+        {% endfor %}
 
         </div>
     </section>

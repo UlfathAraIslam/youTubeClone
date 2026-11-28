@@ -17,34 +17,57 @@
                 <button class="category-btn" type="button">{{ tag }}</button>
             {% endfor %}
         </nav>
-    <!-- Featured Videos -->
-    <section class="video-section">
+   <!-- Featured Videos -->
+<section class="video-section">
 
-        <div class="video-grid">
+    <div class="video-grid">
 
-            <!-- Video 1 -->
         {% for video in videos %}
-            <div class="video-card">
-                <div class="thumbnail">
-                    <img src="{{video.thumbnail}}"
-                         alt="Music video">
-                    <span class="duration">9:52</span>
-                </div>
 
-                <div class="video-info">
-                    <div class="channel-icon">M</div>
+        <div class="video-card">
 
-                    <div class="video-details">
-                        <h3>{{video.title}}</h3>
-                        <p>{{video.channel}}</p>
-                        <p>3M views · 2 months ago</p>
-                    </div>
-                </div>
+            <!-- Thumbnail -->
+            <div class="thumbnail">
+                <img src="{{ video.thumbnail }}"
+                     alt="{{ video.title }}">
             </div>
-        {% endfor %}
+
+            <!-- Video Information -->
+            <div class="video-info">
+
+                <!-- Channel Logo -->
+                <img class="channel-icon"
+                     src="{{ video.channel.logo }}"
+                     alt="{{ video.channel.name }}">
+
+                <!-- Video Details -->
+                <div class="video-details">
+
+                    <h3>{{ video.title }}</h3>
+
+                    <p>{{ video.channel.name }}</p>
+
+                    <p>
+                        {{ video.views_count }} views
+                        ·
+                        {{ video.uploaded_at|timesince }} ago
+                    </p>
+
+                </div>
+
+            </div>
 
         </div>
-    </section>
+
+        {% empty %}
+
+        <p>No videos available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
 
     <!-- Recent Plays Section -->
 <section class="video-section">

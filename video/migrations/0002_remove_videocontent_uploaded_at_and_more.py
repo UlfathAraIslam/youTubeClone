@@ -12,7 +12,7 @@ class Migration(migrations.Migration):
     operations = [
         migrations.RemoveField(
             model_name='videocontent',
-            name='uploaded_at',
+            name='uploaded_time',
         ),
         migrations.AddField(
             model_name='videocontent',

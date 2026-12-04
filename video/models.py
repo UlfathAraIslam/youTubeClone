@@ -15,6 +15,9 @@ class Channel(models.Model):
         return self.name
     
 class VideoContent(models.Model):
+    class VideoTypeChoices(models.TextChoices):
+        GENERAL_VIDEO = "GENERAL_VIDEO", "General Video"
+        SHORT_VIDEO = "SHORT_VIDEO", "Short Video"
     title = models.CharField(max_length=255)
     thumbnail = models.URLField()
     channel = models.ForeignKey(Channel,on_delete=models.CASCADE)
@@ -23,6 +26,11 @@ class VideoContent(models.Model):
     
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    video_type = models.CharField(
+        max_length=255,
+        choices=VideoTypeChoices.choices,
+        default=VideoTypeChoices.GENERAL_VIDEO
+    )
     
     def __str__(self):
         return self.title

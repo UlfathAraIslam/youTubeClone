@@ -78,71 +78,29 @@
 
     <div class="shorts-grid">
 
-        <div class="short-card">
-            <div class="short-thumbnail">
-                <img src="https://placehold.co/300x533?text=Short+1" alt="Short 1">
-            </div>
-            <h3>5 Python Tips You Should Know</h3>
-            <p>12K views</p>
-        </div>
+        {% for short in shorts %}
 
         <div class="short-card">
+
             <div class="short-thumbnail">
-                <img src="https://placehold.co/300x533?text=Short+2" alt="Short 2">
+                <img src="{{ short.thumbnail }}"
+                     alt="{{ short.title }}">
             </div>
-            <h3>Useful Django Tricks</h3>
-            <p>25K views</p>
+
+            <h3>{{ short.title }}</h3>
+
+            <p>{{ short.views_count }} views</p>
+
         </div>
 
-        <div class="short-card">
-            <div class="short-thumbnail">
-                <img src="https://placehold.co/300x533?text=Short+3" alt="Short 3">
-            </div>
-            <h3>CSS Grid in 30 Seconds</h3>
-            <p>8K views</p>
-        </div>
+        {% empty %}
 
-        <div class="short-card">
-            <div class="short-thumbnail">
-                <img src="https://placehold.co/300x533?text=Short+4" alt="Short 4">
-            </div>
-            <h3>JavaScript Coding Tips</h3>
-            <p>32K views</p>
-        </div>
+        <p>No shorts available.</p>
 
-        <div class="short-card">
-            <div class="short-thumbnail">
-                <img src="https://placehold.co/300x533?text=Short+5" alt="Short 5">
-            </div>
-            <h3>Learn PostgreSQL Quickly</h3>
-            <p>15K views</p>
-        </div>
-
-        <div class="short-card">
-            <div class="short-thumbnail">
-                <img src="https://placehold.co/300x533?text=Short+6" alt="Short 6">
-            </div>
-            <h3>Web Development Roadmap</h3>
-            <p>45K views</p>
-        </div>
-
-        <div class="short-card">
-            <div class="short-thumbnail">
-                <img src="https://placehold.co/300x533?text=Short+7" alt="Short 7">
-            </div>
-            <h3>3 VS Code Shortcuts</h3>
-            <p>19K views</p>
-        </div>
-
-        <div class="short-card">
-            <div class="short-thumbnail">
-                <img src="https://placehold.co/300x533?text=Short+8" alt="Short 8">
-            </div>
-            <h3>Become a Better Programmer</h3>
-            <p>50K views</p>
-        </div>
+        {% endfor %}
 
     </div>
+
 </section>
 
 <!-- Recommended Videos Section -->

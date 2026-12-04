@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'main',
     'home',
     'video',
+    'accounts',
 ]
 
 MIDDLEWARE = [

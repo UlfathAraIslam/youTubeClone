@@ -45,12 +45,10 @@
 
                     <h3>{{ video.title }}</h3>
 
-                    <p>{{ video.channel.name }}</p>
-
-                    <p>
+                    <p> <span style="padding: 5px 10px">{{ video.channel.name }}</span>
                         {{ video.views_count }} views
                         ·
-                        {{ video.uploaded_at|timesince }} ago
+                        {{ video.days_ago}} ago
                     </p>
 
                 </div>

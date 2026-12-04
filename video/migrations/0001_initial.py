@@ -32,7 +32,7 @@ class Migration(migrations.Migration):
                 ('title', models.CharField(max_length=255)),
                 ('thumbnail', models.URLField()),
                 ('views_count', models.IntegerField(default=0)),
-                ('uploaded_at', models.DateTimeField(auto_now_add=True)),
+                ('uploaded_time', models.DateTimeField(auto_now_add=True)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('updated_at', models.DateTimeField(auto_now=True)),
                 ('channel', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='video.channel')),

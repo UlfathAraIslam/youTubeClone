@@ -1,111 +1,196 @@
 
-<!DOCTYPE html>
 {% load static %}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %}MyTube{% endblock %}</title>
+
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
     {% block extra_css %}{% endblock %}
-
 </head>
 
 <body>
 
-    <!-- Top navigation -->
-    <header class="header">
+<!-- HEADER -->
+<header class="header">
 
-        <div class="left-header">
-            <div class="menu">☰</div>
+    <div class="header-left">
 
-            <a href="/" style="text-decoration:none;color:inherit;">
-                <div class="logo"><span>▶</span> MyTube</div>
-            </a>
-        </div>
+        <button class="menu-toggle"
+                id="sidebarToggle"
+                type="button"
+                aria-label="Toggle sidebar"
+                aria-expanded="true">
+            ☰
+        </button>
 
-        <form class="search-box" action="/" method="get">
-            <input
-                type="search"
-                name="q"
-                placeholder="Search"
-                aria-label="Search videos"
-            >
-            <button type="submit" aria-label="Search">🔍</button>
-        </form>
-
-        <div class="right-header">
-            <span class="header-icon create-icon" title="Create">＋</span>
-            <span class="header-icon notification-icon" title="Notifications">🔔</span>
-            <div class="profile">U</div>
-        </div>
-
-    </header>
-
-    <!-- Left sidebar -->
-    <aside class="sidebar">
-
-        <a href="/" class="active">
-            <span class="sidebar-icon">⌂</span> Home
+        <a href="/" class="logo">
+            <span class="logo-icon">▶</span>
+            <span class="logo-text">MyTube</span>
         </a>
-
-        <a href="/shorts/">
-            <span class="sidebar-icon">▶</span> Shorts
-        </a>
-
-        <a href="/subscriptions/">
-            <span class="sidebar-icon">▣</span> Subscriptions
-        </a>
-
-        <hr>
-
-        <h4>You &nbsp; ›</h4>
-
-        <a href="/history/">
-            <span class="sidebar-icon">◷</span> History
-        </a>
-
-        <a href="/playlists/">
-            <span class="sidebar-icon">☷</span> Playlists
-        </a>
-
-        <a href="/my-videos/">
-            <span class="sidebar-icon">▣</span> Your videos
-        </a>
-
-        <a href="/watch-later/">
-            <span class="sidebar-icon">◴</span> Watch later
-        </a>
-
-        <hr>
-
-        <h4 class="extra">Explore</h4>
-
-        <a href="/trending/">
-            <span class="sidebar-icon">🔥</span> Trending
-        </a>
-
-        <a href="/music/">
-            <span class="sidebar-icon">♫</span> Music
-        </a>
-
-        <a href="/gaming/">
-            <span class="sidebar-icon">🎮</span> Gaming
-        </a>
-
-    </aside>
-
-    <!-- Main section -->
-    <div class="main">
-
-        <!-- Dynamic page content -->
-        <main>
-            {% block content %}
-            {% endblock %}
-        </main>
 
     </div>
+
+    <!-- SEARCH -->
+    <form class="search-box" action="/" method="get">
+
+        <input
+            type="search"
+            name="q"
+            placeholder="Search"
+            aria-label="Search videos"
+        >
+
+        <button type="submit" aria-label="Search">⌕</button>
+
+    </form>
+
+    <!-- RIGHT HEADER -->
+    <div class="header-right">
+
+        <button class="header-action" type="button" title="Create">
+            ＋
+        </button>
+
+        <button class="header-action" type="button" title="Notifications">
+            ♧
+        </button>
+
+        <div class="profile">U</div>
+
+    </div>
+
+</header>
+
+
+<!-- SIDEBAR OVERLAY FOR MOBILE -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <nav class="sidebar-nav">
+
+        <a href="/" class="sidebar-link active">
+            <span class="sidebar-icon">⌂</span>
+            <span class="sidebar-label">Home</span>
+        </a>
+
+        <a href="/shorts/" class="sidebar-link">
+            <span class="sidebar-icon">▶</span>
+            <span class="sidebar-label">Shorts</span>
+        </a>
+
+        <a href="/subscriptions/" class="sidebar-link">
+            <span class="sidebar-icon">▣</span>
+            <span class="sidebar-label">Subscriptions</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-heading">You</div>
+
+        <a href="/history/" class="sidebar-link">
+            <span class="sidebar-icon">◷</span>
+            <span class="sidebar-label">History</span>
+        </a>
+
+        <a href="/playlists/" class="sidebar-link">
+            <span class="sidebar-icon">☷</span>
+            <span class="sidebar-label">Playlists</span>
+        </a>
+
+        <a href="/my-videos/" class="sidebar-link">
+            <span class="sidebar-icon">▣</span>
+            <span class="sidebar-label">Your videos</span>
+        </a>
+
+        <a href="/watch-later/" class="sidebar-link">
+            <span class="sidebar-icon">◴</span>
+            <span class="sidebar-label">Watch later</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-heading">Explore</div>
+
+        <a href="/trending/" class="sidebar-link">
+            <span class="sidebar-icon">🔥</span>
+            <span class="sidebar-label">Trending</span>
+        </a>
+
+        <a href="/music/" class="sidebar-link">
+            <span class="sidebar-icon">♫</span>
+            <span class="sidebar-label">Music</span>
+        </a>
+
+        <a href="/gaming/" class="sidebar-link">
+            <span class="sidebar-icon">🎮</span>
+            <span class="sidebar-label">Gaming</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<div class="main" id="mainContent">
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const toggleButton = document.getElementById("sidebarToggle");
+    const overlay = document.getElementById("sidebarOverlay");
+
+    const mobileScreen = () => window.innerWidth <= 768;
+
+    toggleButton.addEventListener("click", function () {
+
+        if (mobileScreen()) {
+
+            sidebar.classList.toggle("mobile-open");
+            overlay.classList.toggle("show");
+
+        } else {
+
+            document.body.classList.toggle("sidebar-collapsed");
+
+        }
+
+        toggleButton.setAttribute(
+            "aria-expanded",
+            mobileScreen()
+                ? sidebar.classList.contains("mobile-open")
+                : !document.body.classList.contains("sidebar-collapsed")
+        );
+    });
+
+    overlay.addEventListener("click", closeMobileSidebar);
+
+    function closeMobileSidebar() {
+        sidebar.classList.remove("mobile-open");
+        overlay.classList.remove("show");
+        toggleButton.setAttribute("aria-expanded", "false");
+    }
+
+    window.addEventListener("resize", function () {
+        if (!mobileScreen()) {
+            closeMobileSidebar();
+        }
+    });
+</script>
+
+{% block extra_js %}{% endblock %}
 
 </body>
 </html>

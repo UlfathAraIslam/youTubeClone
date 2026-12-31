@@ -1,29 +1,41 @@
+
 from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.shortcuts import render, redirect
 from django.views import View
 
-# Create your views here.
+from .forms import LoginForm
+
+
 class LoginView(View):
+
     def get(self, request):
-        return render(request, 'login.html')
-    def post(self, request : {POST}):
-        username = request.POST.get('username')
-        password = request.POST.get('password')
+        form = LoginForm()
 
-        print(f"authentication started, username: {username}, password: {password}")
+        return render(request, 'login.html', {
+            'form': form
+        })
 
-        user = authenticate(request, username=username, password=password)
+    def post(self, request):
+        form = LoginForm(request.POST)
 
-        print(f"authentication result: {user}")
+        if form.is_valid():
 
-        if user is not None:
-            login(request, user)
-            print(f"user logged in")
-            return redirect('home_page')
+            username = form.cleaned_data['username']
+            password = form.cleaned_data['password']
 
-        print(f"user not logged in, invalid credentials")
+            user = authenticate(
+                request,
+                username=username,
+                password=password
+            )
 
-        messages.error(request,'Invalid username or password.')
+            if user is not None:
+                login(request, user)
+                return redirect('home')
 
-        return render(request, 'login.html')
+            messages.error(request, 'Invalid username or password.')
+
+        return render(request, 'login.html', {
+            'form': form
+        })

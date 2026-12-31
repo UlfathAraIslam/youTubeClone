@@ -13,7 +13,8 @@ class LoginView(View):
         form = LoginForm()
 
         context = {
-            'form': form
+            'form': form,
+            'next': request.GET.get('next','')
         }
 
         return render(request, 'login.html', context)
@@ -34,12 +35,19 @@ class LoginView(View):
 
             if user is not None:
                 login(request, user)
+
+                next_url = request.POST.get('next')
+
+                if next_url:
+                    return redirect(next_url)
+
                 return redirect('home')
 
             messages.error(request, 'Invalid username or password.')
 
         context = {
-            'form': form
+            'form': form,
+            'next': request.POST.get('next','')
         }
 
         return render(request, 'login.html', context)

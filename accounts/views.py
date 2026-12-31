@@ -12,9 +12,11 @@ class LoginView(View):
     def get(self, request):
         form = LoginForm()
 
-        return render(request, 'login.html', {
+        context = {
             'form': form
-        })
+        }
+
+        return render(request, 'login.html', context)
 
     def post(self, request):
         form = LoginForm(request.POST)
@@ -36,6 +38,8 @@ class LoginView(View):
 
             messages.error(request, 'Invalid username or password.')
 
-        return render(request, 'login.html', {
+        context = {
             'form': form
-        })
+        }
+
+        return render(request, 'login.html', context)

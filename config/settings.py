@@ -134,6 +134,20 @@ STATICFILES_DIRS =[
     os.path.join(BASE_DIR, 'main/static'),
 ]
 
+# Media files
+MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_URL = "/media/"
+
+# Storage configuration
+STORAGES = {
+    "default": {
+        "BACKEND": "config.storage.get_media_storage"
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
+    },
+}
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
